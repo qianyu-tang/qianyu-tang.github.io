@@ -83,6 +83,6 @@ C.forEach((e,q)=>{const v=e.querySelector('video');if(v)v.loop=true;let mouse=fa
 H.forEach((h,c)=>{h.onpointerenter=x=>{if(x.pointerType==='mouse'){clearTimeout(tm);tm=setTimeout(set,110,c,-1)}};h.onclick=()=>set(c,-1)});M.onpointerleave=x=>{if(x.pointerType==='mouse')shut()};M.onfocusout=x=>{if(!M.contains(x.relatedTarget)&&!M.matches(':hover'))shut()};
 SB.onclick=()=>{chosen=true;snd(!mute)};['pointerup','keydown'].forEach(n=>addEventListener(n,x=>{if(!chosen&&!SB.contains(x.target))snd(false)},{once:true}));snd(mute)}
 </script><a class="qt-top" href="../#work">All work</a>
-<nav class="qt-foot" aria-label="Projects"><a href="../#work">All work</a><span>Next: <a href="../mindscape/">Mindscape</a></span></nav>
+<nav class="qt-foot" aria-label="Projects"><a href="../#work">All work</a><span>Next: <a href="../heritagespark/">Heritage Spark</a></span></nav>
 <script>(()=>{const a=document.querySelector('.qt-top');let y=scrollY;addEventListener('scroll',()=>{const d=scrollY-y;if(Math.abs(d)<6)return;y=scrollY;a.classList.toggle('off',d>0&&y>innerHeight*.5||y+innerHeight>document.documentElement.scrollHeight-160)},{passive:true})})()</script>
 </body></html>
