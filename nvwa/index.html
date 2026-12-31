@@ -75,6 +75,6 @@ const Q=(s,r=document)=>[...r.querySelectorAll(s)],io=new IntersectionObserver(e
 const G=Q('#hx g'),lit=k=>G.forEach((g,q)=>g.classList.toggle('s',q===k));Q('#pl button').forEach(b=>{const k=+b.dataset.g;b.onpointerenter=b.onfocus=b.onclick=()=>lit(k)});document.getElementById('pl').onpointerleave=e=>{if(e.pointerType==='mouse')lit(-1)};
 const L=Q('#bp path');Q('#bp .l[data-l]').forEach(l=>{const f=n=>()=>{l.classList.toggle('s',n);L[l.dataset.l].classList.toggle('s',n)};l.onpointerenter=f(true);l.onpointerleave=f(false)});
 </script><a class="qt-top" href="../#work">All work</a>
-<nav class="qt-foot" aria-label="Projects"><a href="../#work">All work</a><span>Next: <a href="../leafmealone/">Leaf Me Alone</a></span></nav>
+<nav class="qt-foot" aria-label="Projects"><a href="../#work">All work</a><span>Next: <a href="../soothair/">SoothAir</a></span></nav>
 <script>(()=>{const a=document.querySelector('.qt-top');let y=scrollY;addEventListener('scroll',()=>{const d=scrollY-y;if(Math.abs(d)<6)return;y=scrollY;a.classList.toggle('off',d>0&&y>innerHeight*.5||y+innerHeight>document.documentElement.scrollHeight-160)},{passive:true})})()</script>
 </body></html>
