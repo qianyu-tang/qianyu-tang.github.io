@@ -88,6 +88,6 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)'),wide=matchMedia('(min-w
 function par(){q=0;const on=wide.matches&&!calm.matches;hp.style.transform=on?`translateY(${scrollY*.12}px)`:'';const r=fs.getBoundingClientRect(),k=(r.top+r.height/2-innerHeight/2)/(innerHeight+r.height)*2;fi.style.transform=on?`translateY(${((fi.offsetHeight-r.height)*(Math.max(-1,Math.min(1,k))-1)/2).toFixed(1)}px)`:''}
 addEventListener('scroll',()=>{q=q||requestAnimationFrame(par)},{passive:true});addEventListener('resize',par);par();
 </script><a class="qt-top" href="../#work">All work</a>
-<nav class="qt-foot" aria-label="Projects"><a href="../#work">All work</a><span>Next: <a href="../leafmealone/">Leaf Me Alone</a></span></nav>
+<nav class="qt-foot" aria-label="Projects"><a href="../#work">All work</a><span>Next: <a href="../restoration/">Intelligent Restoration</a></span></nav>
 <script>(()=>{const a=document.querySelector('.qt-top');let y=scrollY;addEventListener('scroll',()=>{const d=scrollY-y;if(Math.abs(d)<6)return;y=scrollY;a.classList.toggle('off',d>0&&y>innerHeight*.5||y+innerHeight>document.documentElement.scrollHeight-160)},{passive:true})})()</script>
 </body></html>
