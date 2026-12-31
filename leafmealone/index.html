@@ -108,6 +108,6 @@ if(!RM){const o=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting?x.targ
 S.forEach((s,k)=>s.onclick=()=>go(k));V.forEach((v,k)=>{v.ontimeupdate=()=>k===i&&S[k].style.setProperty('--p',v.currentTime/(v.duration||1));v.onended=()=>k===i&&setTimeout(()=>k===i&&vis&&go((k+1)%V.length),500)});go(0);new IntersectionObserver(e=>{const n=e[e.length-1].isIntersecting;if(n!==vis){vis=n;n?go(i):V.forEach(v=>v.pause())}},{threshold:.4}).observe($('wt'))}
 $('play').onclick=()=>$('fv').play();$('fv').addEventListener('play',()=>{$('play').hidden=true;$('fv').controls=true});
 </script><a class="qt-top" href="../#work">All work</a>
-<nav class="qt-foot" aria-label="Projects"><a href="../#work">All work</a><span>Next: <a href="../aftertone/">Aftertone</a></span></nav>
+<nav class="qt-foot" aria-label="Projects"><a href="../#work">All work</a><span>Next: <a href="../insectoid/">Insectoid Robot</a></span></nav>
 <script>(()=>{const a=document.querySelector('.qt-top');let y=scrollY;addEventListener('scroll',()=>{const d=scrollY-y;if(Math.abs(d)<6)return;y=scrollY;a.classList.toggle('off',d>0&&y>innerHeight*.5||y+innerHeight>document.documentElement.scrollHeight-160)},{passive:true})})()</script>
 </body></html>
