@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Qianyu Tang portfolio</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Portfolio of Qianyu Tang. Games, XR and interactive media.">
+<meta property="og:title" content="Qianyu Tang portfolio"><meta property="og:description" content="Giving form to invisible structures. Games, XR and interactive media."><meta property="og:type" content="website"><meta property="og:url" content="https://qianyu-tang.github.io/"><meta property="og:image" content="https://qianyu-tang.github.io/media/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Libre+Caslon+Text&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070708;--ink:#f3f1ec;--mut:#a3a19b;--line:#26262a;--pad:clamp(20px,4vw,56px);color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{font:400 16px/1.5 "Instrument Sans",system-ui,sans-serif;color:var(--ink);background:var(--bg);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body:has(.case:target){overflow:hidden}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:4px}
+ul{list-style:none;padding:0}
+img{display:block;width:100%}
+.serif{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400}
+
+header{position:absolute;z-index:5;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:24px var(--pad)}
+header .logo{font-size:21px;line-height:1}
+header nav{display:flex;gap:clamp(16px,2.4vw,36px);font-size:15px}
+header nav a,.txt{color:var(--mut);transition:color .3s}
+header nav a:hover,.txt:hover{color:var(--ink)}
+
+#stage{position:relative;height:100vh;height:100svh;min-height:620px;overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;background:#000}
+#stage.drag{cursor:grabbing}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#title{position:absolute;left:0;right:0;top:var(--cy,50%);transform:translate(var(--dx,0),-50%);text-align:center;pointer-events:none}
+h1{font-size:calc(var(--r,430px)*.136);line-height:1.16;letter-spacing:-.018em}
+#sign{perspective:700px;margin-top:calc(var(--r,430px)*.055);transition:opacity .24s,transform .24s}
+#sign.sw{opacity:0;transform:translateY(8px) scale(.94)}
+#slab{position:relative;display:inline-block;transform-style:preserve-3d;transform:rotateX(12deg) rotateY(-16deg);animation:float 6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(-5px) rotateX(13deg) rotateY(-19deg)}50%{transform:translateY(6px) rotateX(7deg) rotateY(17deg)}}
+.away #slab{animation-play-state:paused}
+#slab b,#slab i{display:block;border-radius:10px}
+#slab b{position:relative;padding:.4em .95em .46em;font-size:clamp(23px,calc(var(--r,430px)*.075),40px);line-height:1.15;color:#141210;background:var(--c);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);transition:background .3s}
+#slab i{position:absolute;inset:0;background:color-mix(in srgb,var(--c) 52%,#000)}
+#hit{position:absolute;left:0;top:0;display:none;z-index:4}
+#stage.drag #hit{cursor:grabbing}
+.lab{position:absolute;left:0;top:0;z-index:3;pointer-events:none;opacity:0;transform-origin:0 0;white-space:nowrap;color:#141210;background:var(--c);border-radius:6px;padding:4px 11px 5px;will-change:transform}
+.lab b{display:block;font-size:clamp(18px,2.2vh,23px);line-height:1.3;font-weight:600}
+.lab i{display:block;overflow:hidden;max-height:0;max-width:0;opacity:0;font-style:normal;font-size:15px;line-height:1.4;transition:max-height .4s,max-width .4s,opacity .3s}
+.lab.full i{max-height:24px;max-width:320px;opacity:1}
+#side{position:absolute;z-index:5;left:var(--pad);bottom:36px;display:flex;flex-direction:column;align-items:flex-start;gap:clamp(18px,3.6vh,34px);pointer-events:none}
+#side>*{pointer-events:auto}
+#legend{display:grid;justify-items:start;gap:8px}
+#legend button{font:400 clamp(19px,2.5vh,28px)/1.2 "Libre Caslon Text",Georgia,serif;color:color-mix(in srgb,var(--c) 28%,#fff);background:color-mix(in srgb,var(--c) 48%,#060607);border:0;border-radius:8px;padding:.42em .85em .5em;cursor:pointer;transform-origin:0 50%;transition:background .35s,color .35s,transform .45s cubic-bezier(.2,.8,.2,1)}
+#legend button:hover{background:color-mix(in srgb,var(--c) 66%,#060607);color:#fff}
+#legend [aria-pressed=true],#legend [aria-pressed=true]:hover{background:var(--c);color:#141210;transform:scale(1.1)}
+#info .me{display:flex;align-items:center;gap:16px;margin-bottom:12px}
+#info .me img{width:84px;height:84px;border-radius:8px;object-fit:cover}
+#info h2{font-size:clamp(26px,3.4vh,36px);line-height:1.15}
+#info p{font-size:clamp(16px,2vh,21px);line-height:1.45;color:#cfcdc6}
+#info .go{display:inline-block;margin-top:10px;font-size:17px;border-bottom:1px solid #8a8982;padding-bottom:2px}
+
+main>section{padding:0 var(--pad);max-width:1440px;margin:0 auto clamp(88px,11vw,150px)}
+main>section:first-child{padding-top:clamp(72px,8vw,120px)}
+.st{font-size:clamp(28px,2.9vw,40px);line-height:1.15;letter-spacing:-.015em;margin-bottom:clamp(26px,3vw,40px)}
+.mod{display:grid;grid-template-columns:270px minmax(0,1fr);gap:clamp(24px,4vw,64px);padding:clamp(28px,3vw,40px) 0;border-top:1px solid var(--line)}
+.mod h3{display:inline-block;font-size:clamp(21px,1.7vw,25px);line-height:1.2;color:#141210;background:var(--c);border-radius:8px;padding:.4em .8em .48em}
+.mod>div>p{color:var(--mut);font-size:17px;margin-top:12px;max-width:24ch}
+.cards{display:grid;gap:clamp(28px,3vw,40px) clamp(16px,2vw,28px);grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+.cards a{display:block;scroll-margin-top:60px}
+.pic{overflow:hidden;border-radius:8px;aspect-ratio:3/2;background:#151517}
+.pic img{height:100%;object-fit:cover;filter:brightness(.9);transition:transform .9s cubic-bezier(.2,.7,.2,1),filter .5s}
+.cards a:hover img{transform:scale(1.035);filter:none}
+.cards h4{font-size:clamp(22px,1.75vw,28px);margin-top:16px;line-height:1.2;letter-spacing:-.01em}
+.cards .aw{color:var(--c)}.cards p:not(.aw){color:var(--mut)}.cards p{font-size:16px;line-height:1.4;margin-top:3px}
+.rows li{display:grid;grid-template-columns:270px minmax(0,1fr) minmax(0,1fr);gap:4px clamp(24px,4vw,64px);padding:17px 0;border-top:1px solid var(--line)}
+.rows span:first-child,.rows span:last-child{color:var(--mut)}
+.rows b{font-weight:500}
+.contact{display:flex;flex-wrap:wrap;gap:12px 40px;align-items:baseline;justify-content:space-between;border-top:1px solid var(--line);padding-top:24px}
+.contact a{font-size:clamp(20px,2.6vw,34px);overflow-wrap:anywhere}
+
+.case{display:none;position:fixed;inset:0;z-index:20;background:var(--bg);overflow:auto;padding:24px var(--pad) 64px}
+.case:target{display:block;animation:f .5s}
+@keyframes f{from{opacity:0}}
+.case .in{max-width:1100px;margin:clamp(32px,6vh,72px) auto 0}
+.case h2{font-size:clamp(34px,4.4vw,60px);line-height:1.12;letter-spacing:-.018em;margin:10px 0 22px}
+.case .k{display:flex;align-items:center;gap:10px;color:var(--mut)}
+.case dl{display:flex;flex-wrap:wrap;gap:18px 56px;margin:0 0 32px}
+.case dt{font-size:14px;color:var(--mut)}
+.case dd{margin:0}
+.case .pic{border-radius:10px;max-height:62vh;aspect-ratio:3/2;width:min(100%,93vh)}
+.case .soon{color:var(--mut);margin-top:20px}
+
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .rv.on{opacity:1;transform:none}
+
+@media(max-width:900px){
+ .mod{grid-template-columns:1fr;gap:20px}
+ .mod>div>p{max-width:none}
+ .rows li{grid-template-columns:1fr}
+}
+@media(max-width:700px){
+ header{padding-top:18px}header nav{gap:16px;font-size:14px}header nav a:nth-child(3){display:none}header .logo{font-size:18px}
+ .cards{grid-template-columns:1fr}
+ #stage{min-height:620px}
+ .lab{display:none}
+ h1{font-size:min(8vw,32px)}
+ #side{right:var(--pad);bottom:20px;gap:16px;flex-direction:column-reverse;align-items:stretch}
+ #legend{display:flex;flex-wrap:wrap;gap:8px}
+ #legend button{font-size:17px}
+ #legend [aria-pressed=true],#legend [aria-pressed=true]:hover{transform:none}
+ #info{min-height:150px}
+ #info .me{gap:14px;margin-bottom:8px}#info .me img{width:64px;height:64px}
+ #info h2{font-size:25px}#info p{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body id="top">
+<header><a class="logo serif" href="#top">Qianyu Tang</a><nav aria-label="Main"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#awards">Awards</a><a href="#contact">Contact</a></nav></header>
+<div id="stage">
+<canvas id="back" aria-hidden="true"></canvas>
+<div id="title"><h1 class="serif">Giving form to<br>invisible structures</h1><div id="sign"><div id="slab" aria-hidden="true"></div></div></div>
+<canvas id="front" aria-hidden="true"></canvas>
+<a id="hit" draggable="false" tabindex="-1" aria-hidden="true" target="_blank" rel="noopener"></a>
+<div id="side">
+<div id="legend" role="group" aria-label="Modules"><button type="button" aria-pressed="false" style="--c:#C48F7C">Games</button><button type="button" aria-pressed="false" style="--c:#8DAE9B">XR</button><button type="button" aria-pressed="false" style="--c:#AE93B4">Tangible media</button><button type="button" aria-pressed="false" style="--c:#C9B382">Product and UX</button><button type="button" aria-pressed="false" style="--c:#87A3C2">Web and 3D</button></div>
+<div id="info"><div class="me"><img src="media/portrait.webp" alt="Portrait of Qianyu Tang" width="350" height="350"><div><h2 class="serif">Qianyu Tang</h2></div></div><p>Games, XR and interactive media<br>MDes Mediums, Harvard GSD<br>BFA Art and Technology, Zhejiang University</p></div>
+</div>
+</div>
+<main>
+<section id="work"><h2 class="st serif rv">Selected work</h2><div class="mod" id="m1" style="--c:#C48F7C"><div class="rv"><h3 class="serif">Games</h3><p>Action, puzzle and music games</p></div><div class="cards" style="--n:3"><a class="rv" id="w-aftertone" href="aftertone/"><div class="pic"><img src="media/aftertone.webp" alt="Aftertone" width="1200" height="800" loading="lazy"></div><h4 class="serif">Aftertone</h4><p>Third-person action game</p><p>Solo developer</p></a><a class="rv" id="w-leuko" href="leuko/"><div class="pic"><img src="media/leuko.webp" alt="Leuko" width="1200" height="800" loading="lazy"></div><h4 class="serif">Leuko</h4><p>First-person game about restoring color</p><p>Individual project</p></a><a class="rv" id="w-rhythmjump" href="rhythmjump/"><div class="pic"><img src="media/rhythmjump.webp" alt="Rhythm Jump" width="1200" height="800" loading="lazy"></div><h4 class="serif">Rhythm Jump</h4><p>Music game in a forest</p><p>With Rebecca Rolland</p></a></div></div><div class="mod" id="m2" style="--c:#8DAE9B"><div class="rv"><h3 class="serif">XR</h3><p>AR and VR experiences</p></div><div class="cards" style="--n:2"><a class="rv" id="w-mindscape" href="mindscape/"><div class="pic"><img src="media/mindscape.webp" alt="Mindscape" width="1200" height="800" loading="lazy"></div><h4 class="serif">Mindscape</h4><p>Location-based AR game</p><p>Designer and developer</p></a><a class="rv" id="w-guqin" href="#guqin"><div class="pic"><img src="media/guqin.webp" alt="Guqin" width="1200" height="800" loading="lazy"></div><h4 class="serif">Guqin</h4><p>VR game for playing the guqin</p><p>Blueprint scripting, model animation</p></a></div></div><div class="mod" id="m3" style="--c:#AE93B4"><div class="rv"><h3 class="serif">Tangible media</h3><p>Installations and physical interfaces</p></div><div class="cards" style="--n:2"><a class="rv" id="w-digitalheart" href="digitalheart/"><div class="pic"><img src="media/digitalheart.webp" alt="Digital Heart" width="1200" height="800" loading="lazy"></div><h4 class="serif">Digital Heart</h4><p>Interactive installation</p><p>Individual project</p></a><a class="rv" id="w-senscale" href="senscale/"><div class="pic"><img src="media/senscale.webp" alt="Senscale" width="1200" height="800" loading="lazy"></div><h4 class="serif">Senscale</h4><p>Tangible scale for stress</p><p>Product planning, form design, circuit wiring</p></a></div></div><div class="mod" id="m4" style="--c:#C9B382"><div class="rv"><h3 class="serif">Product and UX</h3><p>Apps, services and AI tools</p></div><div class="cards" style="--n:2"><a class="rv" id="w-nvwa" href="nvwa/"><div class="pic"><img src="media/nvwa.webp" alt="NV·WA" width="1200" height="800" loading="lazy"></div><h4 class="serif">NV·WA</h4><p>Ancient book restoration platform</p><p>3D modeling, UI/UX design</p><p class="aw">Red Dot Award: Design Concept 2025</p></a><a class="rv" id="w-restoration" href="#restoration"><div class="pic"><img src="media/restoration.webp" alt="Intelligent Restoration" width="1200" height="800" loading="lazy"></div><h4 class="serif">Intelligent Restoration</h4><p>AI tool for ancient paintings</p><p>Interaction design, prototyping, AI model training</p></a><a class="rv" id="w-eggplant" href="#eggplant"><div class="pic"><img src="media/eggplant.webp" alt="Eggplant" width="1200" height="800" loading="lazy"></div><h4 class="serif">Eggplant</h4><p>Habit-tracking app and desktop robot</p><p>Individual project</p></a><a class="rv" id="w-timemelody" href="#timemelody"><div class="pic"><img src="media/timemelody.webp" alt="TimeMelody" width="1200" height="800" loading="lazy"></div><h4 class="serif">TimeMelody</h4><p>Singing app for seniors</p><p>Market research, data analysis, UI design</p></a></div></div><div class="mod" id="m5" style="--c:#87A3C2"><div class="rv"><h3 class="serif">Web and 3D</h3><p>Data on the web and 3D modeling</p></div><div class="cards" style="--n:2"><a class="rv" id="w-leafmealone" href="leafmealone/"><div class="pic"><img src="media/leafmealone.webp" alt="Leaf Me Alone" width="1200" height="800" loading="lazy"></div><h4 class="serif">Leaf Me Alone</h4><p>Interactive web garden of plant data</p><p>Data processing, web effects, visual style</p></a><a class="rv" id="w-insectoid" href="#insectoid"><div class="pic"><img src="media/insectoid.webp" alt="Insectoid Robot" width="1200" height="800" loading="lazy"></div><h4 class="serif">Insectoid Robot</h4><p>Bio-mechanical 3D model</p><p>Individual work</p></a></div></div></section>
+<section id="education"><h2 class="st serif rv">Education</h2><ul class="rows rv">
+<li><span>2026 – 2028 (expected)</span><b>Harvard Graduate School of Design</b><span>Master in Design Studies, Mediums</span></li>
+<li><span>2022 – 2026</span><b>Zhejiang University</b><span>BFA, Art and Technology<br>GPA 4.08 / 4.3, rank 1 / 30</span></li></ul></section>
+<section id="experience"><h2 class="st serif rv">Experience</h2><ul class="rows rv">
+<li><span>Jun. – Aug. 2026</span><b>UI Design Intern</b><span>NetEase Games</span></li>
+<li><span>Sept. 2023 – Aug. 2026</span><b>Research Assistant</b><span>Intelligent Restoration of Traditional Paintings, Zhejiang University<br>UI of the AI-assisted restoration tool</span></li>
+<li><span>Jun. – Sept. 2025</span><b>Video Editor Intern</b><span>Zhejiang Huace Film &amp; TV</span></li>
+<li><span>Sept. 2023 – Jun. 2025</span><b>Management Trainee</b><span>X-Lab, Zhejiang University</span></li></ul></section>
+<section id="awards"><h2 class="st serif rv">Awards</h2><ul class="rows rv">
+<li><span>2026</span><b>Zhejiang Provincial Outstanding Graduate</b><span></span></li>
+<li><span>2026</span><b>Outstanding Graduation Project</b><span>Zhejiang University, Mindscape</span></li>
+<li><span>2025</span><b>Red Dot Award: Design Concept</b><span>NV·WA</span></li>
+<li><span>2025</span><b>Zhejiang Provincial Government Scholarship</b><span></span></li>
+<li><span>2024</span><b>A’ Design Award</b><span></span></li>
+<li><span>2024</span><b>China National Scholarship</b><span></span></li>
+<li><span>2024</span><b>China International College Students’ Innovation and Entrepreneurship Competition</b><span>Bronze</span></li>
+<li><span>2024</span><b>Zhejiang Innovation and Entrepreneurship Competition</b><span>Gold</span></li></ul></section>
+<section id="skills"><h2 class="st serif rv">Skills</h2><ul class="rows rv">
+<li><span>Engines and code</span><b>Unreal Engine (Blueprints, VR), Unity (C#, AR), Arduino</b><span></span></li>
+<li><span>3D</span><b>Blender, Cinema 4D, ZBrush, 3ds Max, Substance Painter</b><span></span></li>
+<li><span>Visual and video</span><b>Photoshop, Illustrator, After Effects, Premiere Pro, DaVinci Resolve</b><span></span></li>
+<li><span>Languages</span><b>Mandarin, English</b><span></span></li></ul></section>
+<section id="contact"><h2 class="st serif rv">Contact</h2><div class="contact"><a href="mailto:qianyu_tang@gsd.harvard.edu">qianyu_tang@gsd.harvard.edu</a><a class="txt" style="font-size:15px" href="#top">Back to top</a></div></section>
+</main>
+<section class="case" id="guqin"><a class="txt" href="#w-guqin">Back to all work</a><div class="in"><p class="k">XR</p><h2 class="serif">Guqin</h2><dl><div><dt>Type</dt><dd>VR game for playing the guqin</dd></div><div><dt>Role</dt><dd>Blueprint scripting, model animation</dd></div><div><dt>Video</dt><dd><a href="https://youtu.be/0kP9S9LF0Og" target="_blank" rel="noopener" style="border-bottom:1px solid #6a6963">YouTube</a></dd></div></dl><div class="pic"><img src="media/guqin.webp" alt="Guqin" loading="lazy"></div><p class="soon">Case study in preparation</p></div></section>
+<section class="case" id="restoration"><a class="txt" href="#w-restoration">Back to all work</a><div class="in"><p class="k">Product and UX</p><h2 class="serif">Intelligent Restoration</h2><dl><div><dt>Type</dt><dd>AI tool for ancient paintings</dd></div><div><dt>Role</dt><dd>Interaction design, prototyping, AI model training</dd></div></dl><div class="pic"><img src="media/restoration.webp" alt="Intelligent Restoration" loading="lazy"></div><p class="soon">Case study in preparation</p></div></section>
+<section class="case" id="eggplant"><a class="txt" href="#w-eggplant">Back to all work</a><div class="in"><p class="k">Product and UX</p><h2 class="serif">Eggplant</h2><dl><div><dt>Type</dt><dd>Habit-tracking app and desktop robot</dd></div><div><dt>Role</dt><dd>Individual project</dd></div></dl><div class="pic"><img src="media/eggplant.webp" alt="Eggplant" loading="lazy"></div><p class="soon">Case study in preparation</p></div></section>
+<section class="case" id="timemelody"><a class="txt" href="#w-timemelody">Back to all work</a><div class="in"><p class="k">Product and UX</p><h2 class="serif">TimeMelody</h2><dl><div><dt>Type</dt><dd>Singing app for seniors</dd></div><div><dt>Role</dt><dd>Market research, data analysis, UI design</dd></div></dl><div class="pic"><img src="media/timemelody.webp" alt="TimeMelody" loading="lazy"></div><p class="soon">Case study in preparation</p></div></section>
+<section class="case" id="insectoid"><a class="txt" href="#w-insectoid">Back to all work</a><div class="in"><p class="k">Web and 3D</p><h2 class="serif">Insectoid Robot</h2><dl><div><dt>Type</dt><dd>Bio-mechanical 3D model</dd></div><div><dt>Role</dt><dd>Individual work</dd></div></dl><div class="pic"><img src="media/insectoid.webp" alt="Insectoid Robot" loading="lazy"></div><p class="soon">Case study in preparation</p></div></section>
+
+<script>window.DATA={"mods": [{"n": "Games", "l": "Action, puzzle and music games", "c": "#C48F7C"}, {"n": "XR", "l": "AR and VR experiences", "c": "#8DAE9B"}, {"n": "Tangible media", "l": "Installations and physical interfaces", "c": "#AE93B4"}, {"n": "Product and UX", "l": "Apps, services and AI tools", "c": "#C9B382"}, {"n": "Web and 3D", "l": "Data on the web and 3D modeling", "c": "#87A3C2"}], "works": [{"id": "aftertone", "t": "Aftertone", "m": 0, "k": "Third-person action game", "r": "Solo developer", "u": "aftertone/"}, {"id": "leuko", "t": "Leuko", "m": 0, "k": "First-person game about restoring color", "r": "Individual project", "u": "leuko/"}, {"id": "rhythmjump", "t": "Rhythm Jump", "m": 0, "k": "Music game in a forest", "r": "With Rebecca Rolland", "u": "rhythmjump/"}, {"id": "mindscape", "t": "Mindscape", "m": 1, "k": "Location-based AR game", "r": "Designer and developer", "u": "mindscape/"}, {"id": "guqin", "t": "Guqin", "m": 1, "k": "VR game for playing the guqin", "r": "Blueprint scripting, model animation", "u": "#guqin"}, {"id": "digitalheart", "t": "Digital Heart", "m": 2, "k": "Interactive installation", "r": "Individual project", "u": "digitalheart/"}, {"id": "senscale", "t": "Senscale", "m": 2, "k": "Tangible scale for stress", "r": "Product planning, form design, circuit wiring", "u": "senscale/"}, {"id": "nvwa", "t": "NV·WA", "m": 3, "k": "Ancient book restoration platform", "r": "3D modeling, UI/UX design", "u": "nvwa/"}, {"id": "restoration", "t": "Intelligent Restoration", "m": 3, "k": "AI tool for ancient paintings", "r": "Interaction design, prototyping, AI model training", "u": "#restoration"}, {"id": "eggplant", "t": "Eggplant", "m": 3, "k": "Habit-tracking app and desktop robot", "r": "Individual project", "u": "#eggplant"}, {"id": "timemelody", "t": "TimeMelody", "m": 3, "k": "Singing app for seniors", "r": "Market research, data analysis, UI design", "u": "#timemelody"}, {"id": "leafmealone", "t": "Leaf Me Alone", "m": 4, "k": "Interactive web garden of plant data", "r": "Data processing, web effects, visual style", "u": "leafmealone/"}, {"id": "insectoid", "t": "Insectoid Robot", "m": 4, "k": "Bio-mechanical 3D model", "r": "Individual work", "u": "#insectoid"}]}</script>
+<script src="globe-data.js"></script>
+<script src="globe.js"></script>
+</body>
+</html>
