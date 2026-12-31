@@ -32,28 +32,25 @@ header nav a:hover,.txt:hover{color:var(--ink)}
 #stage canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #title{position:absolute;left:0;right:0;top:var(--cy,50%);transform:translate(var(--dx,0),-50%);text-align:center;pointer-events:none}
 h1{font-size:calc(var(--r,430px)*.136);line-height:1.16;letter-spacing:-.018em}
-#sign{perspective:700px;margin-top:calc(var(--r,430px)*.055);transition:opacity .24s,transform .24s}
-#sign.sw{opacity:0;transform:translateY(8px) scale(.94)}
-#slab{position:relative;display:inline-block;transform-style:preserve-3d;transform:rotateX(12deg) rotateY(-16deg);animation:float 6s ease-in-out infinite}
-@keyframes float{0%,100%{transform:translateY(-5px) rotateX(13deg) rotateY(-19deg)}50%{transform:translateY(6px) rotateX(7deg) rotateY(17deg)}}
-.away #slab{animation-play-state:paused}
-#slab b,#slab i{display:block;border-radius:10px}
-#slab b{position:relative;padding:.4em .95em .46em;font-size:clamp(23px,calc(var(--r,430px)*.075),40px);line-height:1.15;color:#141210;background:var(--c);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);transition:background .3s}
-#slab i{position:absolute;inset:0;background:color-mix(in srgb,var(--c) 52%,#000)}
+#title::before{content:"";position:absolute;left:50%;top:50%;width:calc(var(--r,430px)*1.5);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--c,#888) 30%,transparent),transparent);animation:breathe 9s ease-in-out infinite;transition:background .8s;z-index:-1}
+@keyframes breathe{50%{transform:translate(-50%,-50%) scale(1.12);opacity:.65}}
+.away #title::before{animation-play-state:paused}
+#mod{font-size:clamp(22px,calc(var(--r,430px)*.08),42px);line-height:1.2;margin-top:calc(var(--r,430px)*.05);color:color-mix(in srgb,var(--c,#ccc) 72%,#fff);transition:opacity .42s,filter .42s,letter-spacing .7s}
+#mod.sw{opacity:0;filter:blur(7px);letter-spacing:.08em}
 #hit{position:absolute;left:0;top:0;display:none;z-index:4}
 #stage.drag #hit{cursor:grabbing}
-.lab{position:absolute;left:0;top:0;z-index:3;pointer-events:none;opacity:0;transform-origin:0 0;white-space:nowrap;color:#141210;background:var(--c);border-radius:6px;padding:4px 11px 5px;will-change:transform}
-.lab b{display:block;font-size:clamp(18px,2.2vh,23px);line-height:1.3;font-weight:600}
-.lab i{display:block;overflow:hidden;max-height:0;max-width:0;opacity:0;font-style:normal;font-size:15px;line-height:1.4;transition:max-height .4s,max-width .4s,opacity .3s}
-.lab.full i{max-height:24px;max-width:320px;opacity:1}
 #side{position:absolute;z-index:5;left:var(--pad);bottom:36px;display:flex;flex-direction:column;align-items:flex-start;gap:clamp(18px,3.6vh,34px);pointer-events:none}
 #side>*{pointer-events:auto}
-#legend{display:grid;justify-items:start;gap:8px}
-#legend button{font:400 clamp(19px,2.5vh,28px)/1.2 "Libre Caslon Text",Georgia,serif;color:color-mix(in srgb,var(--c) 28%,#fff);background:color-mix(in srgb,var(--c) 48%,#060607);border:0;border-radius:8px;padding:.42em .85em .5em;cursor:pointer;transform-origin:0 50%;transition:background .35s,color .35s,transform .45s cubic-bezier(.2,.8,.2,1)}
-#legend button:hover{background:color-mix(in srgb,var(--c) 66%,#060607);color:#fff}
-#legend [aria-pressed=true],#legend [aria-pressed=true]:hover{background:var(--c);color:#141210;transform:scale(1.1)}
+#legend{display:grid;gap:9px;width:max-content}
+#legend button{position:relative;overflow:hidden;text-align:left;font:400 clamp(19px,2.5vh,28px)/1.2 "Libre Caslon Text",Georgia,serif;color:#f1efea;border:0;border-radius:12px;padding:.5em 1.5em .58em .85em;cursor:pointer;
+ background:linear-gradient(115deg,rgba(255,255,255,.17),rgba(255,255,255,.05) 42%,rgba(255,255,255,.1)),color-mix(in srgb,var(--c) 24%,transparent);
+ -webkit-backdrop-filter:blur(18px) saturate(1.6) brightness(1.25);backdrop-filter:blur(18px) saturate(1.6) brightness(1.25);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -1px 0 rgba(255,255,255,.06),0 10px 28px rgba(0,0,0,.28);transition:background-color .5s,box-shadow .5s,color .5s}
+#legend button::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.2;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1.4 0 0 0 -.4'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+#legend button:hover{background-color:color-mix(in srgb,var(--c) 40%,transparent)}
+#legend [aria-pressed=true],#legend [aria-pressed=true]:hover{color:#fff;background-color:color-mix(in srgb,var(--c) 66%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(255,255,255,.12),0 0 38px color-mix(in srgb,var(--c) 34%,transparent)}
 #info .me{display:flex;align-items:center;gap:16px;margin-bottom:12px}
-#info .me img{width:84px;height:84px;border-radius:8px;object-fit:cover}
+#info .me img{width:84px;height:84px;object-fit:cover}
 #info h2{font-size:clamp(26px,3.4vh,36px);line-height:1.15}
 #info p{font-size:clamp(16px,2vh,21px);line-height:1.45;color:#cfcdc6}
 #info .go{display:inline-block;margin-top:10px;font-size:17px;border-bottom:1px solid #8a8982;padding-bottom:2px}
@@ -62,15 +59,15 @@ main>section{padding:0 var(--pad);max-width:1440px;margin:0 auto clamp(88px,11vw
 main>section:first-child{padding-top:clamp(72px,8vw,120px)}
 .st{font-size:clamp(28px,2.9vw,40px);line-height:1.15;letter-spacing:-.015em;margin-bottom:clamp(26px,3vw,40px)}
 .mod{display:grid;grid-template-columns:270px minmax(0,1fr);gap:clamp(24px,4vw,64px);padding:clamp(28px,3vw,40px) 0;border-top:1px solid var(--line)}
-.mod h3{display:inline-block;font-size:clamp(21px,1.7vw,25px);line-height:1.2;color:#141210;background:var(--c);border-radius:8px;padding:.4em .8em .48em}
+.mod h3{display:inline-block;font-size:clamp(21px,1.7vw,25px);line-height:1.2;color:color-mix(in srgb,var(--c) 82%,#fff)}
 .mod>div>p{color:var(--mut);font-size:17px;margin-top:12px;max-width:24ch}
 .cards{display:grid;gap:clamp(28px,3vw,40px) clamp(16px,2vw,28px);grid-template-columns:repeat(var(--n),minmax(0,1fr))}
-.cards a{display:block;scroll-margin-top:60px}
-.pic{overflow:hidden;border-radius:8px;aspect-ratio:3/2;background:#151517}
+.cards a{display:block;position:relative;scroll-margin-top:60px}
+.pic{overflow:hidden;aspect-ratio:3/2;background:#151517}
 .pic img{height:100%;object-fit:cover;filter:brightness(.9);transition:transform .9s cubic-bezier(.2,.7,.2,1),filter .5s}
 .cards a:hover img{transform:scale(1.035);filter:none}
-.cards h4{font-size:clamp(22px,1.75vw,28px);margin-top:16px;line-height:1.2;letter-spacing:-.01em}
-.cards .aw{color:var(--c)}.cards p:not(.aw){color:var(--mut)}.cards p{font-size:16px;line-height:1.4;margin-top:3px}
+.cards h4{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.cards .aw{color:var(--c)}.cards p:not(.aw){color:var(--mut)}.cards p{font-size:17px;line-height:1.4;margin-top:3px}.cards .pic+h4+p{margin-top:12px}
 .rows li{display:grid;grid-template-columns:270px minmax(0,1fr) minmax(0,1fr);gap:4px clamp(24px,4vw,64px);padding:17px 0;border-top:1px solid var(--line)}
 .rows span:first-child,.rows span:last-child{color:var(--mut)}
 .rows b{font-weight:500}
@@ -86,7 +83,7 @@ main>section:first-child{padding-top:clamp(72px,8vw,120px)}
 .case dl{display:flex;flex-wrap:wrap;gap:18px 56px;margin:0 0 32px}
 .case dt{font-size:14px;color:var(--mut)}
 .case dd{margin:0}
-.case .pic{border-radius:10px;max-height:62vh;aspect-ratio:3/2;width:min(100%,93vh)}
+.case .pic{max-height:62vh;aspect-ratio:3/2;width:min(100%,93vh)}
 .case .soon{color:var(--mut);margin-top:20px}
 
 .js .rv{opacity:0;transform:translateY(22px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
@@ -101,12 +98,10 @@ main>section:first-child{padding-top:clamp(72px,8vw,120px)}
  header{padding-top:18px}header nav{gap:16px;font-size:14px}header nav a:nth-child(3){display:none}header .logo{font-size:18px}
  .cards{grid-template-columns:1fr}
  #stage{min-height:620px}
- .lab{display:none}
  h1{font-size:min(8vw,32px)}
  #side{right:var(--pad);bottom:20px;gap:16px;flex-direction:column-reverse;align-items:stretch}
  #legend{display:flex;flex-wrap:wrap;gap:8px}
- #legend button{font-size:17px}
- #legend [aria-pressed=true],#legend [aria-pressed=true]:hover{transform:none}
+ #legend{width:auto}#legend button{font-size:17px;padding:.5em .85em .58em}
  #info{min-height:150px}
  #info .me{gap:14px;margin-bottom:8px}#info .me img{width:64px;height:64px}
  #info h2{font-size:25px}#info p{font-size:16px}
@@ -118,7 +113,7 @@ main>section:first-child{padding-top:clamp(72px,8vw,120px)}
 <header><a class="logo serif" href="#top">Qianyu Tang</a><nav aria-label="Main"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#awards">Awards</a><a href="#contact">Contact</a></nav></header>
 <div id="stage">
 <canvas id="back" aria-hidden="true"></canvas>
-<div id="title"><h1 class="serif">Giving form to<br>invisible structures</h1><div id="sign"><div id="slab" aria-hidden="true"></div></div></div>
+<div id="title"><h1 class="serif">Giving form to<br>invisible structures</h1><p id="mod" class="serif"></p></div>
 <canvas id="front" aria-hidden="true"></canvas>
 <a id="hit" draggable="false" tabindex="-1" aria-hidden="true" target="_blank" rel="noopener"></a>
 <div id="side">
@@ -127,7 +122,7 @@ main>section:first-child{padding-top:clamp(72px,8vw,120px)}
 </div>
 </div>
 <main>
-<section id="work"><h2 class="st serif rv">Selected work</h2><div class="mod" id="m1" style="--c:#C48F7C"><div class="rv"><h3 class="serif">Games</h3><p>Action, puzzle and music games</p></div><div class="cards" style="--n:3"><a class="rv" id="w-aftertone" href="aftertone/"><div class="pic"><img src="media/aftertone.webp" alt="Aftertone" width="1200" height="800" loading="lazy"></div><h4 class="serif">Aftertone</h4><p>Third-person action game</p><p>Solo developer</p></a><a class="rv" id="w-leuko" href="leuko/"><div class="pic"><img src="media/leuko.webp" alt="Leuko" width="1200" height="800" loading="lazy"></div><h4 class="serif">Leuko</h4><p>First-person game about restoring color</p><p>Individual project</p></a><a class="rv" id="w-rhythmjump" href="rhythmjump/"><div class="pic"><img src="media/rhythmjump.webp" alt="Rhythm Jump" width="1200" height="800" loading="lazy"></div><h4 class="serif">Rhythm Jump</h4><p>Music game in a forest</p><p>With Rebecca Rolland</p></a></div></div><div class="mod" id="m2" style="--c:#8DAE9B"><div class="rv"><h3 class="serif">XR</h3><p>AR and VR experiences</p></div><div class="cards" style="--n:2"><a class="rv" id="w-mindscape" href="mindscape/"><div class="pic"><img src="media/mindscape.webp" alt="Mindscape" width="1200" height="800" loading="lazy"></div><h4 class="serif">Mindscape</h4><p>Location-based AR game</p><p>Designer and developer</p></a><a class="rv" id="w-guqin" href="#guqin"><div class="pic"><img src="media/guqin.webp" alt="Guqin" width="1200" height="800" loading="lazy"></div><h4 class="serif">Guqin</h4><p>VR game for playing the guqin</p><p>Blueprint scripting, model animation</p></a></div></div><div class="mod" id="m3" style="--c:#AE93B4"><div class="rv"><h3 class="serif">Tangible media</h3><p>Installations and physical interfaces</p></div><div class="cards" style="--n:2"><a class="rv" id="w-digitalheart" href="digitalheart/"><div class="pic"><img src="media/digitalheart.webp" alt="Digital Heart" width="1200" height="800" loading="lazy"></div><h4 class="serif">Digital Heart</h4><p>Interactive installation</p><p>Individual project</p></a><a class="rv" id="w-senscale" href="senscale/"><div class="pic"><img src="media/senscale.webp" alt="Senscale" width="1200" height="800" loading="lazy"></div><h4 class="serif">Senscale</h4><p>Tangible scale for stress</p><p>Product planning, form design, circuit wiring</p></a></div></div><div class="mod" id="m4" style="--c:#C9B382"><div class="rv"><h3 class="serif">Product and UX</h3><p>Apps, services and AI tools</p></div><div class="cards" style="--n:2"><a class="rv" id="w-nvwa" href="nvwa/"><div class="pic"><img src="media/nvwa.webp" alt="NV·WA" width="1200" height="800" loading="lazy"></div><h4 class="serif">NV·WA</h4><p>Ancient book restoration platform</p><p>3D modeling, UI/UX design</p><p class="aw">Red Dot Award: Design Concept 2025</p></a><a class="rv" id="w-restoration" href="#restoration"><div class="pic"><img src="media/restoration.webp" alt="Intelligent Restoration" width="1200" height="800" loading="lazy"></div><h4 class="serif">Intelligent Restoration</h4><p>AI tool for ancient paintings</p><p>Interaction design, prototyping, AI model training</p></a><a class="rv" id="w-eggplant" href="#eggplant"><div class="pic"><img src="media/eggplant.webp" alt="Eggplant" width="1200" height="800" loading="lazy"></div><h4 class="serif">Eggplant</h4><p>Habit-tracking app and desktop robot</p><p>Individual project</p></a><a class="rv" id="w-timemelody" href="#timemelody"><div class="pic"><img src="media/timemelody.webp" alt="TimeMelody" width="1200" height="800" loading="lazy"></div><h4 class="serif">TimeMelody</h4><p>Singing app for seniors</p><p>Market research, data analysis, UI design</p></a></div></div><div class="mod" id="m5" style="--c:#87A3C2"><div class="rv"><h3 class="serif">Web and 3D</h3><p>Data on the web and 3D modeling</p></div><div class="cards" style="--n:2"><a class="rv" id="w-leafmealone" href="leafmealone/"><div class="pic"><img src="media/leafmealone.webp" alt="Leaf Me Alone" width="1200" height="800" loading="lazy"></div><h4 class="serif">Leaf Me Alone</h4><p>Interactive web garden of plant data</p><p>Data processing, web effects, visual style</p></a><a class="rv" id="w-insectoid" href="#insectoid"><div class="pic"><img src="media/insectoid.webp" alt="Insectoid Robot" width="1200" height="800" loading="lazy"></div><h4 class="serif">Insectoid Robot</h4><p>Bio-mechanical 3D model</p><p>Individual work</p></a></div></div></section>
+<section id="work"><h2 class="st serif rv">Selected work</h2><div class="mod" id="m1" style="--c:#C48F7C"><div class="rv"><h3 class="serif">Games</h3><p>Action, puzzle and music games</p></div><div class="cards" style="--n:3"><a class="rv" id="w-aftertone" href="aftertone/"><div class="pic"><img src="media/aftertone.webp" alt="Aftertone" width="1200" height="800" loading="lazy"></div><h4>Aftertone, Third-person action game</h4><p>Solo developer</p></a><a class="rv" id="w-leuko" href="leuko/"><div class="pic"><img src="media/leuko.webp" alt="Leuko" width="1200" height="800" loading="lazy"></div><h4>Leuko, First-person game about restoring color</h4><p>Individual project</p></a><a class="rv" id="w-rhythmjump" href="rhythmjump/"><div class="pic"><img src="media/rhythmjump.webp" alt="Rhythm Jump" width="1200" height="800" loading="lazy"></div><h4>Rhythm Jump, Music game in a forest</h4><p>With Rebecca Rolland</p></a></div></div><div class="mod" id="m2" style="--c:#8DAE9B"><div class="rv"><h3 class="serif">XR</h3><p>AR and VR experiences</p></div><div class="cards" style="--n:2"><a class="rv" id="w-mindscape" href="mindscape/"><div class="pic"><img src="media/mindscape.webp" alt="Mindscape" width="1200" height="800" loading="lazy"></div><h4>Mindscape, Location-based AR game</h4><p>Designer and developer</p></a><a class="rv" id="w-guqin" href="#guqin"><div class="pic"><img src="media/guqin.webp" alt="Guqin" width="1200" height="800" loading="lazy"></div><h4>Guqin, VR game for playing the guqin</h4><p>Blueprint scripting, model animation</p></a></div></div><div class="mod" id="m3" style="--c:#AE93B4"><div class="rv"><h3 class="serif">Tangible media</h3><p>Installations and physical interfaces</p></div><div class="cards" style="--n:2"><a class="rv" id="w-digitalheart" href="digitalheart/"><div class="pic"><img src="media/digitalheart.webp" alt="Digital Heart" width="1200" height="800" loading="lazy"></div><h4>Digital Heart, Interactive installation</h4><p>Individual project</p></a><a class="rv" id="w-senscale" href="senscale/"><div class="pic"><img src="media/senscale.webp" alt="Senscale" width="1200" height="800" loading="lazy"></div><h4>Senscale, Tangible scale for stress</h4><p>Product planning, form design, circuit wiring</p></a></div></div><div class="mod" id="m4" style="--c:#C9B382"><div class="rv"><h3 class="serif">Product and UX</h3><p>Apps, services and AI tools</p></div><div class="cards" style="--n:2"><a class="rv" id="w-nvwa" href="nvwa/"><div class="pic"><img src="media/nvwa.webp" alt="NV·WA" width="1200" height="800" loading="lazy"></div><h4>NV·WA, Ancient book restoration platform</h4><p>3D modeling, UI/UX design</p><p class="aw">Red Dot Award: Design Concept 2025</p></a><a class="rv" id="w-restoration" href="#restoration"><div class="pic"><img src="media/restoration.webp" alt="Intelligent Restoration" width="1200" height="800" loading="lazy"></div><h4>Intelligent Restoration, AI tool for ancient paintings</h4><p>Interaction design, prototyping, AI model training</p></a><a class="rv" id="w-eggplant" href="#eggplant"><div class="pic"><img src="media/eggplant.webp" alt="Eggplant" width="1200" height="800" loading="lazy"></div><h4>Eggplant, Habit-tracking app and desktop robot</h4><p>Individual project</p></a><a class="rv" id="w-timemelody" href="#timemelody"><div class="pic"><img src="media/timemelody.webp" alt="TimeMelody" width="1200" height="800" loading="lazy"></div><h4>TimeMelody, Singing app for seniors</h4><p>Market research, data analysis, UI design</p></a></div></div><div class="mod" id="m5" style="--c:#87A3C2"><div class="rv"><h3 class="serif">Web and 3D</h3><p>Data on the web and 3D modeling</p></div><div class="cards" style="--n:2"><a class="rv" id="w-leafmealone" href="leafmealone/"><div class="pic"><img src="media/leafmealone.webp" alt="Leaf Me Alone" width="1200" height="800" loading="lazy"></div><h4>Leaf Me Alone, Interactive web garden of plant data</h4><p>Data processing, web effects, visual style</p></a><a class="rv" id="w-insectoid" href="#insectoid"><div class="pic"><img src="media/insectoid.webp" alt="Insectoid Robot" width="1200" height="800" loading="lazy"></div><h4>Insectoid Robot, Bio-mechanical 3D model</h4><p>Individual work</p></a></div></div></section>
 <section id="education"><h2 class="st serif rv">Education</h2><ul class="rows rv">
 <li><span>2026 – 2028 (expected)</span><b>Harvard Graduate School of Design</b><span>Master in Design Studies, Mediums</span></li>
 <li><span>2022 – 2026</span><b>Zhejiang University</b><span>BFA, Art and Technology<br>GPA 4.08 / 4.3, rank 1 / 30</span></li></ul></section>
